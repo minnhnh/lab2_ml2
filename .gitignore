@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw downloaded archives and local datasets
+data/raw/*
+!data/raw/.gitkeep
+*.zip
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary document exports
+~$*.docx
+*.tmp
+
