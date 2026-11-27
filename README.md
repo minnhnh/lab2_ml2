@@ -43,6 +43,7 @@ The same clustering algorithm, evaluation definitions, and controlled parameter 
 - [Original assignment](docs/TD-Clustering.pdf)
 - [Detailed requirements](docs/LABWORK_REQUIREMENTS.md)
 - [Task assignment and seven-day plan](docs/TASK_ASSIGNMENT.md)
+- [Shared K-means protocol](docs/SHARED_CLUSTERING_PROTOCOL.md)
 
 ## Submission conditions
 
@@ -63,4 +64,3 @@ The same clustering algorithm, evaluation definitions, and controlled parameter 
 - [ ] PCA and random-subspace experiments completed
 - [ ] Results reviewed by both members
 - [ ] Final report exported and checked
-
