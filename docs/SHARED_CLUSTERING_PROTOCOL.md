@@ -19,6 +19,12 @@ results = evaluate_kmeans_grid(
 )
 ```
 
+For Seeds, Silhouette Score is calculated on all observations. The HAR dataset has
+10,299 rows and 561 features, so the notebook uses a reproducible sample of 2,000
+rows (`silhouette_sample_size=2000`, `silhouette_random_state=42`) to keep the
+repeated comparisons tractable. The same sampled rows are used across HAR
+representations and runs. Other reported metrics use all observations.
+
 `X_scaled` must contain only clustering features. The optional `reference_labels` argument is used after fitting to calculate ARI and NMI. It never enters the K-means feature matrix.
 
 The returned table contains the following fields.

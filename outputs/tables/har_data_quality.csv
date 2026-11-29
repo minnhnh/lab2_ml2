@@ -1,0 +1,14 @@
+check,value
+observations,10299.0
+features,561.0
+train_observations,7352.0
+test_observations,2947.0
+activity_classes,6.0
+subjects,30.0
+missing_feature_cells,0.0
+non_finite_feature_rows,0.0
+duplicate_feature_rows,0.0
+duplicate_full_records,0.0
+unique_feature_names,561.0
+minimum_feature_value,-1.0
+maximum_feature_value,1.0

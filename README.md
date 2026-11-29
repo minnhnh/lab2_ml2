@@ -44,6 +44,18 @@ The same clustering algorithm, evaluation definitions, and controlled parameter 
 - [Detailed requirements](docs/LABWORK_REQUIREMENTS.md)
 - [Task assignment and seven-day plan](docs/TASK_ASSIGNMENT.md)
 - [Shared K-means protocol](docs/SHARED_CLUSTERING_PROTOCOL.md)
+- [Human Activity Recognition and PCA notebook](notebooks/02_har_kmeans_pca.ipynb)
+- [Joint report draft](report/Labwork2_Report_Draft.md)
+- [Joint report draft PDF](report/Labwork2_Report_Draft.pdf)
+
+## Reproducing the experiments
+
+Install the Python dependencies with `pip install -r requirements.txt`, then start
+Jupyter from the repository root. The HAR notebook locates the extracted archive
+under `data/raw/human+activity+recognition+using+smartphones/`; the Seeds notebook
+expects the original `seeds_dataset.txt` at `data/raw/seeds/seeds_dataset.txt`.
+Raw data are excluded from Git. Experiment settings and generated tables and
+figures are saved under `outputs/`.
 
 ## Submission conditions
 
@@ -59,8 +71,10 @@ The same clustering algorithm, evaluation definitions, and controlled parameter 
 - [x] Assignment reviewed
 - [x] Project direction selected
 - [x] Responsibilities assigned
-- [ ] Datasets acquired and validated
-- [ ] K-means experiments completed
-- [ ] PCA and random-subspace experiments completed
+- [x] HAR dataset acquired and validated; Seeds processed inputs and results are present
+- [x] K-means experiments completed for Seeds and HAR
+- [x] PCA and random-subspace experiments completed for HAR
+- [x] Review draft exported to PDF
 - [ ] Results reviewed by both members
-- [ ] Final report exported and checked
+- [x] Joint report draft prepared
+- [ ] Final report approved by both members, exported and checked

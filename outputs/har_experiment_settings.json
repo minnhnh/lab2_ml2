@@ -1,0 +1,59 @@
+{
+  "dataset": "UCI Human Activity Recognition Using Smartphones (ID 240)",
+  "observations": 10299,
+  "features": 561,
+  "source_splits_combined": [
+    "train",
+    "test"
+  ],
+  "clustering_features_exclude": [
+    "activity_id",
+    "subject_id",
+    "source_split"
+  ],
+  "preprocessing": "StandardScaler fit to the full 561-feature matrix",
+  "k_values": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "selected_k": 6,
+  "init_main": "k-means++",
+  "n_init_main": 20,
+  "max_iter": 300,
+  "tol": 0.0001,
+  "random_state_main": 42,
+  "silhouette_sample_size": 2000,
+  "silhouette_random_state": 42,
+  "pca_explained_variance_threshold": 0.9,
+  "random_subspace_size": 56,
+  "random_subspace_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "random_subspace_sampling": "NumPy RandomState(seed), sample without replacement"
+}

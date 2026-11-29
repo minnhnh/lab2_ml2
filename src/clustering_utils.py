@@ -89,6 +89,32 @@ def _require_multiple_clusters(cluster_labels: np.ndarray, k: int) -> None:
         )
 
 
+def _silhouette_score(
+    features: np.ndarray,
+    cluster_labels: np.ndarray,
+    *,
+    sample_size: int | None,
+    random_state: int,
+) -> float:
+    """Compute the exact or reproducibly sampled Silhouette Score."""
+
+    if sample_size is not None:
+        if not isinstance(sample_size, (int, np.integer)) or sample_size < 2:
+            raise ValueError("silhouette_sample_size must be at least 2 or None.")
+        if sample_size > features.shape[0]:
+            raise ValueError(
+                "silhouette_sample_size cannot exceed the number of observations."
+            )
+    return float(
+        silhouette_score(
+            features,
+            cluster_labels,
+            sample_size=sample_size,
+            random_state=random_state,
+        )
+    )
+
+
 def evaluate_kmeans_grid(
     X: pd.DataFrame | np.ndarray,
     k_values: Iterable[int],
@@ -99,6 +125,8 @@ def evaluate_kmeans_grid(
     max_iter: int = 300,
     tol: float = 1e-4,
     random_state: int = 42,
+    silhouette_sample_size: int | None = None,
+    silhouette_random_state: int = 42,
 ) -> pd.DataFrame:
     """Fit K-means for several cluster counts and return comparable metrics.
 
@@ -135,7 +163,12 @@ def evaluate_kmeans_grid(
         row: dict[str, float | int] = {
             "k": k,
             "inertia": float(model.inertia_),
-            "silhouette": float(silhouette_score(features, cluster_labels)),
+            "silhouette": _silhouette_score(
+                features,
+                cluster_labels,
+                sample_size=silhouette_sample_size,
+                random_state=silhouette_random_state,
+            ),
             "davies_bouldin": float(davies_bouldin_score(features, cluster_labels)),
             "calinski_harabasz": float(
                 calinski_harabasz_score(features, cluster_labels)
@@ -168,6 +201,8 @@ def evaluate_initialization_stability(
     n_init: int = 1,
     max_iter: int = 300,
     tol: float = 1e-4,
+    silhouette_sample_size: int | None = None,
+    silhouette_random_state: int = 42,
 ) -> pd.DataFrame:
     """Compare K-means initialization strategies across random seeds.
 
@@ -218,7 +253,12 @@ def evaluate_initialization_stability(
                 "init": strategy,
                 "seed": seed,
                 "inertia": float(model.inertia_),
-                "silhouette": float(silhouette_score(features, cluster_labels)),
+                "silhouette": _silhouette_score(
+                    features,
+                    cluster_labels,
+                    sample_size=silhouette_sample_size,
+                    random_state=silhouette_random_state,
+                ),
                 "davies_bouldin": float(
                     davies_bouldin_score(features, cluster_labels)
                 ),
