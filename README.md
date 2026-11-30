@@ -56,6 +56,9 @@ under `data/raw/human+activity+recognition+using+smartphones/`; the Seeds notebo
 expects the original `seeds_dataset.txt` at `data/raw/seeds/seeds_dataset.txt`.
 Raw data are excluded from Git. Experiment settings and generated tables and
 figures are saved under `outputs/`.
+The HAR outputs include `har_pca_explained_variance.csv` for all principal
+components and `har_pca_threshold_summary.csv` for the 80%, 90%, and 95%
+variance targets.
 
 ## Submission conditions
 

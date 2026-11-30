@@ -23,7 +23,7 @@
     9,
     10
   ],
-  "selected_k": 6,
+  "comparison_benchmark_k": 6,
   "init_main": "k-means++",
   "n_init_main": 20,
   "max_iter": 300,
@@ -32,6 +32,11 @@
   "silhouette_sample_size": 2000,
   "silhouette_random_state": 42,
   "pca_explained_variance_threshold": 0.9,
+  "pca_reported_variance_thresholds": [
+    0.8,
+    0.9,
+    0.95
+  ],
   "random_subspace_size": 56,
   "random_subspace_seeds": [
     0,
